@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>South Indian Treats - By M.S</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+header {
+    background: #b71c1c;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.left img {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    background: white;
+}
+
+.brand h3 { font-size: 18px; }
+.brand small { font-size: 11px; opacity: 0.9; }
+
+nav {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* CATEGORY DROPDOWN */
+select {
+    padding: 6px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+}
+
+.right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-box {
+    padding: 6px 10px;
+    border-radius: 15px;
+    border: none;
+}
+
+.cart {
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* SLIDER */
+.slider {
+    position: relative;
+    width: 92%;
+    height: 420px;
+    margin: 20px auto;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #111;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: 1s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.active { opacity: 1; }
+
+.caption {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    max-width: 380px;
+    padding: 15px;
+    border-radius: 18px;
+    color: white;
+    background: linear-gradient(135deg, #ff512f, #dd2476);
+}
+
+/* MOST LOVED */
+.loved {
+    padding: 40px;
+    text-align: center;
+    background: #f9f9f9;
+}
+
+.loved-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.loved-card {
+    width: 260px;
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.loved-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.price {
+    color: green;
+    font-weight: bold;
+}
+
+button {
+    width: 100%;
+    padding: 8px;
+    background: orange;
+    border: none;
+    color: white;
+    margin-top: 8px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* NO RESULT */
+#noResult {
+    display: none;
+    text-align: center;
+    color: red;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="left">
+        <img src="logo.png">
+        <div class="brand">
+            <h3>South Indian Treats</h3>
+            <small>by M.S FF | Since 2008</small>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#">Home</a>
+
+        <select onchange="goCategory(this.value)">
+            <option value="">Show by Category</option>
+            <option value="murukku">Murukku</option>
+            <option value="mixture">Mixture</option>
+            <option value="chips">Banana Chips</option>
+            <option value="mittai">Kadalai Mittai</option>
+        </select>
+
+        <a href="contact.html">Contact</a>
+
+        <!-- ✅ ADDED DELIVERY MESSAGE -->
+        <span style="color:yellow;font-weight:bold;font-size:12px;margin-left:10px;">
+            🚚 Above ₹1499 No Delivery Charge
+        </span>
+    </nav>
+
+    <div class="right">
+        <input class="search-box" placeholder="Search snacks...">
+        <div class="cart" onclick="openCart()">🛒</div>
+    </div>
+</header>
+
+<!-- SLIDER -->
+<div class="slider">
+    <div class="slide active">
+        <img src="murukku.png">
+        <div class="caption">Murukku - Crispy Snack</div>
+    </div>
+
+    <div class="slide">
+        <img src="mixture.png">
+        <div class="caption">Mixture - Spicy Crunch</div>
+    </div>
+
+    <div class="slide">
+        <img src="chips.png">
+        <div class="caption">Banana Chips - Kerala Style</div>
+    </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="loved">
+<h2>Most Loved Items</h2>
+
+<div class="loved-container">
+
+<div class="loved-card" data-name="thengapaal murukku">
+<img src="c2.png">
+<h3>Thengapaal Murukku</h3>
+<p class="price">₹150 / 100g</p>
+<button onclick="addToCart('Thengapaal Murukku',150)">Add to Cart</button>
+</div>
+
+<div class="loved-card" data-name="navadhaniya mixture">
+<img src="mixture.png">
+<h3>Navadhaniya Mixture</h3>
+<p class="price">₹160 / 100g</p>
+<button onclick="addToCart('Navadhaniya Mixture',160)">Add to Cart</button>
+</div>
+
+<div class="loved-card" data-name="kadalai mittai">
+<img src="c1.png">
+<h3>Kadalai Mittai</h3>
+<p class="price">₹110 / 100g</p>
+<button onclick="addToCart('Kadalai Mittai',110)">Add to Cart</button>
+</div>
+
+</div>
+
+<p id="noResult">No products found 😔</p>
+</section>
+
+<footer>© 2026 South Indian Treats</footer>
+
+<script>
+let index = 0;
+const slides = document.querySelectorAll(".slide");
+
+setInterval(() => {
+    slides[index].classList.remove("active");
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("active");
+}, 4000);
+
+function goCategory(val){
+    if(val){
+        window.location.href = "category.html?cat=" + val;
+    }
+}
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(name, price){
+    cart.push({name, price});
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(name + " added to cart");
+}
+
+function openCart(){
+    window.location.href = "cart.html";
+}
+
+const searchBox = document.querySelector(".search-box");
+const cards = document.querySelectorAll(".loved-card");
+const noResult = document.getElementById("noResult");
+
+searchBox.addEventListener("keyup", function () {
+    let value = this.value.toLowerCase();
+    let found = 0;
+
+    cards.forEach(card => {
+        let name = card.getAttribute("data-name");
+
+        if (name.includes(value)) {
+            card.style.display = "block";
+            found++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    noResult.style.display = (found === 0) ? "block" : "none";
+});
+</script>
+
+</body>
+</html>

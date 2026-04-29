@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Checkout</title>
+
+<style>
+body{
+    font-family:Arial;
+    padding:20px;
+    background:#f5f5f5;
+}
+
+input,textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    padding:12px;
+    background:green;
+    color:white;
+    border:none;
+    width:100%;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.box{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+.item{
+    padding:5px 0;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Checkout Page</h2>
+
+<div class="box" id="cartBox"></div>
+
+<h3>Total: ₹<span id="total">0</span></h3>
+
+<input id="name" placeholder="Name">
+<input id="phone" placeholder="Phone">
+<input id="email" placeholder="Email">
+<textarea id="address" placeholder="Address"></textarea>
+
+<button onclick="sendOrder()">Confirm Order</button>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let box = document.getElementById("cartBox");
+
+/* SHOW CART */
+let subtotal = 0;
+
+cart.forEach(item=>{
+    box.innerHTML += `<div class="item">${item.name} - ₹${item.price}</div>`;
+    subtotal += item.price;
+});
+
+let delivery = subtotal < 1499 ? 150 : 0;
+let totalAmount = subtotal + delivery;
+
+document.getElementById("total").innerText = totalAmount;
+
+/* SEND ORDER */
+function sendOrder(){
+
+    if(cart.length === 0){
+        alert("Cart is empty!");
+        return;
+    }
+
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let email = document.getElementById("email").value;
+    let address = document.getElementById("address").value;
+
+    if(!name || !phone || !address){
+        alert("Please fill all required fields");
+        return;
+    }
+
+    /* =========================
+       GOOGLE SHEETS
+    ========================= */
+    fetch("https://script.google.com/macros/s/AKfycbyBfokGqKsr3vTZRzYkVzkMRp3E7p6fXFvfUKE4Lkf6bReo8b7u2DIKlhYbDw-Z8hlJ/exec", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        name: name,
+        phone: phone,
+        email: email,
+        address: address,
+        items: cart,
+        total: totalAmount
+    })
+})
+.then(res => res.text())
+.then(data => console.log("SHEET RESPONSE:", data))
+.catch(err => console.log("ERROR:", err));
+
+    /* =========================
+       WHATSAPP MESSAGE
+    ========================= */
+    let msg = "🛒 *New Order*%0A%0A";
+
+    cart.forEach(item=>{
+        msg += item.name + " - ₹" + item.price + "%0A";
+    });
+
+    msg += "%0A💰 Subtotal: ₹" + subtotal + "%0A";
+    msg += "🚚 Delivery: ₹" + delivery + "%0A";
+    msg += "💰 Total: ₹" + totalAmount + "%0A%0A";
+
+    msg += "👤 Name: " + name + "%0A";
+    msg += "📞 Phone: " + phone + "%0A";
+    msg += "📧 Email: " + email + "%0A";
+    msg += "🏠 Address: " + address;
+
+    window.location.href =
+    "https://wa.me/918189943205?text=" + msg;
+
+    localStorage.removeItem("cart");
+}
+
+</script>
+
+</body>
+</html>

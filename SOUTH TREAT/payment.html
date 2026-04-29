@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Payment</title>
+<style>
+body{font-family:Arial;text-align:center;padding:40px;}
+.box{
+    background:#e3f2fd;
+    padding:20px;
+    border-radius:10px;
+    display:inline-block;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Scan & Pay</h2>
+
+<p>Order ID: <span id="oid"></span></p>
+<p>Amount: ₹<span id="amt"></span></p>
+
+<img src="qr.png" width="200">
+
+<p>After payment click below</p>
+
+<button onclick="confirmPay()">I Have Paid</button>
+</div>
+
+<script>
+const url = new URLSearchParams(window.location.search);
+
+document.getElementById("oid").innerText = url.get("orderId");
+document.getElementById("amt").innerText = url.get("amount");
+
+function confirmPay(){
+    alert("Payment marked. Order will be delivered in 4 days.");
+
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

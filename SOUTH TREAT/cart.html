@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cart</title>
+
+<style>
+body{
+    font-family:Arial;
+    padding:20px;
+    background:#f5f5f5;
+}
+
+h2{
+    text-align:center;
+}
+
+.item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#d0ecff;   /* light blue box */
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+}
+
+.item button{
+    background:red;
+    color:white;
+    border:none;
+    padding:6px 10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.totalBox{
+    background:#fff;
+    padding:15px;
+    border-radius:10px;
+    margin-top:20px;
+    text-align:center;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.buyBtn{
+    background:green;
+    color:white;
+    border:none;
+    padding:10px;
+    width:100%;
+    margin-top:10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Your Cart</h2>
+
+<div id="cartBox"></div>
+
+<div class="totalBox">
+    <h3>Subtotal: ₹<span id="subtotal">0</span></h3>
+    <h3>Delivery: ₹<span id="delivery">0</span></h3>
+    <h2>Total: ₹<span id="total">0</span></h2>
+    <button class="buyBtn" onclick="checkout()">Buy Now</button>
+</div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let box = document.getElementById("cartBox");
+
+function renderCart(){
+
+    box.innerHTML = "";
+
+    let subtotal = 0;
+
+    cart.forEach((item, index) => {
+
+        box.innerHTML += `
+        <div class="item">
+            <div>
+                <b>${item.name}</b><br>
+                ₹${item.price}
+            </div>
+
+            <button onclick="removeItem(${index})">Remove</button>
+        </div>
+        `;
+
+        subtotal += item.price;
+    });
+
+    // DELIVERY RULE
+    let delivery = subtotal < 1499 ? 150 : 0;
+    let total = subtotal + delivery;
+
+    document.getElementById("subtotal").innerText = subtotal;
+    document.getElementById("delivery").innerText = delivery;
+    document.getElementById("total").innerText = total;
+}
+
+function removeItem(index){
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+}
+
+function checkout(){
+    window.location.href = "checkout.html";
+}
+
+renderCart();
+
+</script>
+
+</body>
+</html>

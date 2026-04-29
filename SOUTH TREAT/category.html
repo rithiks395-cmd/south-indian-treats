@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Category Products</title>
+
+<style>
+body{
+    font-family:Arial;
+    margin:0;
+    background:#f5f5f5;
+}
+
+/* HEADER */
+header{
+    background:#b71c1c;
+    color:white;
+    padding:15px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+/* BACK BUTTON */
+.back{
+    font-size:20px;
+    cursor:pointer;
+}
+
+/* CONTAINER */
+.container{
+    padding:20px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+/* CARD */
+.card{
+    width:260px;
+    background:white;
+    padding:10px;
+    border-radius:10px;
+    box-shadow:0 5px 10px rgba(0,0,0,0.2);
+}
+
+.card img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+}
+
+select,button{
+    width:100%;
+    padding:8px;
+    margin-top:5px;
+}
+
+.price{
+    color:green;
+    font-weight:bold;
+}
+
+.cart{
+    background:orange;
+    color:white;
+    border:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <span class="back" onclick="history.back()">⬅</span>
+    <h3 id="title">Category</h3>
+</header>
+
+<div class="container" id="box"></div>
+
+<script>
+
+const data = {
+murukku:[
+{n:"Thengapaal Murukku",img:"murukku.png"},
+{n:"Kai Murukku",img:"murukku.png"}
+],
+mixture:[
+{n:"Cashew Mixture",img:"mixture.png"},
+{n:"Garlic Mixture",img:"mixture.png"}
+],
+chips:[
+{n:"Classic Chips",img:"chips.png"},
+{n:"Sweet Chips",img:"chips.png"}
+],
+mittai:[
+{n:"Kadalai Mittai",img:"c1.png"}
+]
+};
+
+/* PRICE CALC */
+function price(q){
+if(q==100) return 60;
+if(q==250) return 150;
+if(q==500) return 300;
+if(q==1000) return 600;
+}
+
+/* LOAD CATEGORY */
+function load(cat){
+document.getElementById("title").innerText = cat.toUpperCase();
+
+let box=document.getElementById("box");
+box.innerHTML="";
+
+data[cat].forEach(p=>{
+
+let id = p.n.replace(/\s/g,'');
+
+box.innerHTML+=`
+<div class="card">
+<img src="${p.img}">
+<h3>${p.n}</h3>
+
+<select id="qty_${id}">
+<option value="100">100g</option>
+<option value="250">250g</option>
+<option value="500">500g</option>
+<option value="1000">1kg</option>
+</select>
+
+<p class="price">₹<span id="price_${id}">60</span></p>
+
+<button onclick="calc('${id}')">Calculate</button>
+
+<button class="cart"
+onclick="addToCart('${p.n}', price(document.getElementById('qty_${id}').value))">
+Add to Cart
+</button>
+
+</div>
+`;
+});
+}
+
+/* CALCULATE */
+function calc(id){
+let q=document.getElementById("qty_"+id).value;
+document.getElementById("price_"+id).innerText = price(q);
+}
+
+/* CART SYSTEM */
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(name, price){
+    cart.push({name, price});
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(name + " added to cart");
+}
+
+/* GET FROM URL */
+const url = new URLSearchParams(window.location.search);
+const cat = url.get("cat");
+
+if(cat) load(cat);
+
+</script>
+
+</body>
+</html>
